@@ -1,0 +1,13 @@
+name: KARV AI Policy
+
+on:
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  ai-policy:
+    uses: KARV-LP/Regras-GitHub/.github/workflows/ai-policy-check.yml@v1
