@@ -10,10 +10,11 @@ A política central deve ser saudável, verificável e aplicável a todos os rep
 
 - governança;
 - segurança;
+- governança de agentes de IA;
 - fluxo de trabalho;
 - templates;
 - checklist de adoção;
-- verificação automatizada.
+- workflows reutilizáveis de verificação.
 
 ## O que ele não faz sozinho
 
@@ -22,9 +23,10 @@ Um arquivo central não bloqueia ações em outros repositórios automaticamente
 1. referência à política central;
 2. template de Issue;
 3. template de Pull Request;
-4. workflow de verificação;
-5. proteção da branch `main`;
-6. testes específicos do produto.
+4. `AGENTS.md` e instruções específicas quando aplicáveis;
+5. workflows de governança e política de IA;
+6. proteção da branch `main`;
+7. testes específicos do produto.
 
 ## Camadas da solução
 
@@ -32,25 +34,39 @@ Um arquivo central não bloqueia ações em outros repositórios automaticamente
 
 Define o padrão mínimo obrigatório para todas as LPs.
 
-### Camada 2 — Adoção local
+### Camada 2 — Governança de IA
 
-Cada repositório recebe os arquivos mínimos de governança e registra suas regras técnicas próprias.
+Define menor privilégio, divisão de papéis, limites de GPT, Codex, Claude e automações, além da autoridade exclusiva do responsável KARV sobre merge, produção e secrets.
 
-### Camada 3 — Verificação automática
+### Camada 3 — Adoção local
 
-Um workflow reutilizável valida, em cada Pull Request para `main`, se os arquivos obrigatórios continuam presentes.
+Cada repositório recebe os arquivos mínimos de governança, declara áreas protegidas e registra comandos e testes aprovados.
 
-### Camada 4 — Proteção da branch
+### Camada 4 — Verificação automática
+
+Workflows reutilizáveis validam, em cada Pull Request para `main`, se os arquivos obrigatórios continuam presentes, se o PR declara participação de IA e se nomes conhecidos de arquivos sensíveis não foram versionados.
+
+### Camada 5 — Proteção da branch
 
 A proteção da `main` deve exigir Pull Request e os checks aplicáveis antes do merge. Esta configuração é feita por repositório.
 
-### Camada 5 — Aprovação humana
+### Camada 6 — Aprovação humana
 
-Mesmo com checks aprovados, merge, deploy e operações destrutivas continuam dependentes de autorização explícita do responsável KARV.
+Mesmo com checks aprovados, merge, deploy, produção, secrets e operações destrutivas continuam dependentes de autorização explícita do responsável KARV.
 
 ## Fluxo padrão
 
-`Issue → branch própria → PR draft → checks → validação humana → aprovação explícita → merge → deploy autorizado separadamente`
+`Issue → especificação → branch própria → implementação → PR draft → checks → revisão independente → aprovação KARV → merge → deploy autorizado separadamente`
+
+## Modelo de colaboração
+
+- **GPT/ChatGPT:** arquitetura, coordenação e revisão.
+- **Codex ou Claude:** implementação e testes em branch autorizada.
+- **Segundo agente:** revisão independente quando o risco justificar.
+- **GitHub Actions:** validação automática sem autonomia administrativa.
+- **KARV:** decisão final, merge, deploy e permissões.
+
+O mesmo agente pode acumular funções em tarefas simples, mas isso deve ser declarado no Pull Request e não elimina revisão do diff e testes.
 
 ## Implantação saudável
 
@@ -67,7 +83,7 @@ Ordem recomendada:
 
 ## Versionamento
 
-Os repositórios consumidores não devem depender permanentemente de `@main`. Após aprovação, a política e o workflow reutilizável devem receber uma versão estável, por exemplo `v1`, e as LPs devem referenciar essa versão.
+Os repositórios consumidores não devem depender permanentemente de `@main`. Após aprovação, as políticas e os workflows reutilizáveis devem receber uma versão estável, por exemplo `v1`, e as LPs devem referenciar essa versão.
 
 ## Regra local
 
@@ -78,4 +94,6 @@ Cada LP pode ser mais restritiva. Nenhuma LP pode remover:
 - Pull Request;
 - validação;
 - proteção de secrets;
+- declaração de participação de IA;
+- menor privilégio para integrações;
 - aprovação explícita para merge e operações de risco.
