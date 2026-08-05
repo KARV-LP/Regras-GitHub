@@ -10,11 +10,20 @@ Closes #
 
 ### Alterado
 
-- 
+-
 
 ### Fora do escopo
 
-- 
+-
+
+## Participação de IA
+
+- Agente coordenador: `nenhum` / nome do agente
+- Agente executor: `nenhum` / nome do agente
+- Agente revisor: `nenhum` / nome do agente
+- [ ] O diff real foi revisado por pessoa ou agente diferente do executor, quando aplicável
+- [ ] Nenhum secret, credencial ou dado privado foi compartilhado com agentes
+- [ ] Os agentes atuaram somente no repositório, branch e escopo autorizados
 
 ## Riscos
 
