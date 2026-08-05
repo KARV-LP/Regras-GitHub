@@ -1,0 +1,50 @@
+name: KARV Governance Check
+
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  governance:
+    name: Validate KARV governance
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout caller repository
+        uses: actions/checkout@v4
+
+      - name: Validate required governance files
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          required_files=(
+            "KARV-GOVERNANCE.md"
+            ".github/PULL_REQUEST_TEMPLATE.md"
+            ".github/ISSUE_TEMPLATE/tarefa.yml"
+          )
+
+          missing=0
+
+          for file in "${required_files[@]}"; do
+            if [[ ! -f "$file" ]]; then
+              echo "::error file=$file::Arquivo obrigatório de governança ausente."
+              missing=1
+            else
+              echo "OK: $file"
+            fi
+          done
+
+          if [[ -f "KARV-GOVERNANCE.md" ]] && ! grep -q "KARV-LP/Regras-GitHub" "KARV-GOVERNANCE.md"; then
+            echo "::error file=KARV-GOVERNANCE.md::A referência à política central KARV-LP/Regras-GitHub está ausente."
+            missing=1
+          fi
+
+          if [[ "$missing" -ne 0 ]]; then
+            echo "A governança KARV ainda não foi adotada integralmente neste repositório."
+            exit 1
+          fi
+
+          echo "Governança KARV validada."
