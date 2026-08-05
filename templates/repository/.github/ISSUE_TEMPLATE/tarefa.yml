@@ -26,6 +26,29 @@ body:
     validations:
       required: true
 
+  - type: dropdown
+    id: agentes
+    attributes:
+      label: Agentes previstos
+      description: Selecione os agentes que poderão participar. A seleção não concede acesso automaticamente.
+      multiple: true
+      options:
+        - Nenhum agente de IA
+        - ChatGPT/GPT
+        - Codex
+        - Claude
+        - GitHub Actions ou automação
+    validations:
+      required: true
+
+  - type: textarea
+    id: papeis_ia
+    attributes:
+      label: Papéis e limites dos agentes
+      description: Informe coordenador, executor, revisor, repositório, branch e áreas proibidas. Escreva "não aplicável" quando não houver IA.
+    validations:
+      required: true
+
   - type: textarea
     id: criterios
     attributes:
@@ -44,4 +67,6 @@ body:
         - label: Nenhuma operação destrutiva será executada sem autorização explícita.
           required: true
         - label: O trabalho será realizado em branch própria e Pull Request em draft.
+          required: true
+        - label: Agentes não receberão acesso a merge, produção ou administração.
           required: true
