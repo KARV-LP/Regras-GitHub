@@ -56,11 +56,31 @@ jobs:
         run: |
           set -euo pipefail
 
-          forbidden='(^|/)\.env($|\.)|(^|/)(id_rsa|id_ed25519)(\.pub)?$|\.(pem|p12|pfx)$|(^|/)credentials\.json$'
           found=0
 
           while IFS= read -r file; do
-            if [[ "$file" =~ $forbidden ]]; then
+            base="${file##*/}"
+            sensitive=0
+
+            if [[ "$base" == ".env" || "$base" == .env.* ]]; then
+              case "$base" in
+                .env.example|.env.sample|.env.template)
+                  ;;
+                *)
+                  sensitive=1
+                  ;;
+              esac
+            fi
+
+            if [[ "$base" =~ ^(id_rsa|id_ed25519)(\.pub)?$ ]]; then
+              sensitive=1
+            fi
+
+            if [[ "$base" =~ \.(pem|p12|pfx)$ || "$base" == "credentials.json" ]]; then
+              sensitive=1
+            fi
+
+            if [[ "$sensitive" -eq 1 ]]; then
               echo "::error file=$file::Nome de arquivo potencialmente sensível está versionado."
               found=1
             fi
