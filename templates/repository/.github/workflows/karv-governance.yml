@@ -1,0 +1,13 @@
+name: KARV Governance
+
+on:
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  governance:
+    uses: KARV-LP/Regras-GitHub/.github/workflows/governance-check.yml@v1
