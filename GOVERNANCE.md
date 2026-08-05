@@ -104,14 +104,21 @@ Exigem autorização explícita antes da execução:
 
 ## 10. Agentes de IA e automações
 
-ChatGPT, Claude, scripts e GitHub Actions devem obedecer às mesmas regras humanas:
+ChatGPT/GPT, Codex, Claude, scripts e GitHub Actions devem obedecer a `AI-GOVERNANCE.md` e às mesmas restrições aplicadas a operadores humanos.
 
-- não alterar diretamente a `main`;
-- não fazer merge sem autorização;
-- não publicar sem autorização;
-- não expor secrets;
-- não ampliar o escopo silenciosamente;
-- validar antes de concluir a tarefa.
+Princípios mínimos:
+
+- acesso seletivo aos repositórios necessários;
+- menor privilégio possível;
+- trabalho vinculado a uma Issue e branch própria;
+- declaração de qual agente coordenou, executou e revisou;
+- revisão do diff real e testes verificáveis;
+- proibição de push direto na `main`;
+- proibição de merge, deploy, produção ou alteração administrativa sem autorização;
+- proibição de compartilhar secrets em prompts, logs, Issues ou Pull Requests;
+- suspensão do acesso ao concluir a tarefa ou diante de comportamento fora do escopo.
+
+A matriz oficial de permissões está em `docs/AI-ACCESS-MATRIX.md`.
 
 ## 11. Aplicação
 
@@ -121,7 +128,10 @@ Cada repositório sob `KARV-LP` deverá:
 2. adotar templates de Issue e Pull Request;
 3. proteger a `main` quando o plano GitHub permitir;
 4. manter regras locais em arquivo próprio;
-5. registrar exceções aprovadas e justificadas.
+5. manter `AGENTS.md` quando agentes de IA ou automações atuarem no repositório;
+6. manter `CLAUDE.md` quando Claude for utilizado;
+7. executar os workflows de governança e política de IA;
+8. registrar exceções aprovadas e justificadas.
 
 ## 12. Mudanças nesta política
 
